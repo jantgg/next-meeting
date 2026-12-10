@@ -59,6 +59,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
         refresh()
     }
 
+    /// Si se vuelve a abrir la app (Spotlight, Launchpad, Finder), mostrar el menú
+    /// junto al ratón. Útil cuando el icono queda oculto tras el notch.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showMenuAtMouse()
+        return false
+    }
+
+    private func showMenuAtMouse() {
+        guard let menu = statusItem.menu else { return }
+        NSApp.activate(ignoringOtherApps: true)
+        menuNeedsUpdate(menu)
+        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+    }
+
     // MARK: - Datos
 
     private func refresh() {
